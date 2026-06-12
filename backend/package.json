@@ -1,0 +1,40 @@
+{
+  "name": "smart-security-cam-backend",
+  "version": "2.1.0",
+  "description": "Smart Security Cam - Backend API (Hikvision LPR & Face Recognition)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "migrate": "node migrate.js",
+    "index:detections": "node indexDetections.js",
+    "test:regression:deeplink": "node src/scripts/regressionFaceDeepLink.js",
+    "test:regression:facesearch": "node src/scripts/regressionFaceSearch.js",
+    "test:regression:detectionsearch": "node src/scripts/regressionDetectionSearch.js",
+    "test:regression:all": "node src/scripts/runRegressionAll.js",
+    "pre-release:check": "node src/scripts/preReleaseCheck.js"
+  },
+  "dependencies": {
+    "@qdrant/js-client-rest": "^1.11.0",
+    "axios": "^1.6.2",
+    "express": "^4.19.2",
+    "sequelize": "^6.37.3",
+    "mysql2": "^3.9.4",
+    "socket.io": "^4.7.5",
+    "ioredis": "^5.3.2",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "multer": "^2.0.0",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.3.1",
+    "uuid": "^9.0.1",
+    "node-rtsp-stream": "^0.0.9",
+    "ws": "^8.18.0",
+    "jimp": "^0.22.12"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

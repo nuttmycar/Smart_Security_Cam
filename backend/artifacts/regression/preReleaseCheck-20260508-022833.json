@@ -1,0 +1,38 @@
+{
+  "name": "preReleaseCheck",
+  "created_at": "2026-05-07T19:28:33.133Z",
+  "status": "pass",
+  "durationMs": 123027,
+  "steps": [
+    {
+      "step": "docker-build",
+      "command": "docker-compose build backend frontend",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 60751
+    },
+    {
+      "step": "docker-up",
+      "command": "docker-compose up -d --no-deps backend frontend",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 54100
+    },
+    {
+      "step": "regression-all",
+      "command": "npm.cmd run test:regression:all",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 8041
+    },
+    {
+      "step": "health-check",
+      "ok": true,
+      "attempts": 1,
+      "response": {
+        "status": "ok",
+        "ts": "2026-05-07T19:28:33.121Z"
+      }
+    }
+  ]
+}

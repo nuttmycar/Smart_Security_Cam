@@ -1,0 +1,26 @@
+{
+  "name": "regressionAll",
+  "created_at": "2026-05-07T19:18:39.418Z",
+  "status": "pass",
+  "durationMs": 3960,
+  "results": [
+    {
+      "name": "regressionFaceDeepLink",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 1213
+    },
+    {
+      "name": "regressionFaceSearch",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 1608
+    },
+    {
+      "name": "regressionDetectionSearch",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 1139
+    }
+  ]
+}

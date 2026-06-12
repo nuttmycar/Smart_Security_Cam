@@ -1,0 +1,10 @@
+{
+  "name": "regressionDetectionSearch",
+  "created_at": "2026-05-07T19:18:39.375Z",
+  "status": "pass",
+  "apiBase": "http://localhost:3000/api",
+  "query": "NUTT",
+  "total": 11,
+  "firstDetectionId": 295,
+  "firstScore": 0.4
+}

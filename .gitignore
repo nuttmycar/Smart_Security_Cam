@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+*.env.local
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+sdk-bridge/sdk/
+*.dll
+*.so
+*.log
+backend/uploads/
+backups/
+.DS_Store
