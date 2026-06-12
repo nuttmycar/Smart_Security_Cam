@@ -1,0 +1,73 @@
+name: Regression
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    name: Full Regression Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Prepare .env for compose
+        run: cp .env.example .env
+
+      - name: Install backend dependencies
+        run: npm --prefix backend ci
+
+      - name: Build and start services
+        run: |
+          docker compose build backend frontend embedding lpr-ocr lpr-ocr-easy
+          docker compose up -d db redis qdrant embedding lpr-ocr lpr-ocr-easy backend
+
+      - name: Wait for backend health
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in {1..30}; do
+            if curl -sf http://localhost:3000/api/health >/dev/null; then
+              echo "Backend is healthy"
+              exit 0
+            fi
+            echo "Waiting for backend health... attempt $i/30"
+            sleep 5
+          done
+          echo "Backend did not become healthy in time"
+          docker compose logs backend
+          exit 1
+
+      - name: Run regression suite
+        run: npm --prefix backend run test:regression:all
+
+      - name: Upload regression artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-regression-artifacts
+          path: backend/artifacts/regression/
+          if-no-files-found: ignore
+
+      - name: Dump compose logs on failure
+        if: failure()
+        run: docker compose logs
+
+      - name: Shutdown services
+        if: always()
+        run: docker compose down -v

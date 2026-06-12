@@ -1,5 +1,8 @@
 # Smart Security Cam
 
+[![CI](https://github.com/nuttmycar/Smart_Security_Cam/actions/workflows/fast-ci.yml/badge.svg)](https://github.com/nuttmycar/Smart_Security_Cam/actions/workflows/fast-ci.yml)
+[![Regression](https://github.com/nuttmycar/Smart_Security_Cam/actions/workflows/regression.yml/badge.svg)](https://github.com/nuttmycar/Smart_Security_Cam/actions/workflows/regression.yml)
+
 Production-ready on-prem smart surveillance platform for Hikvision cameras with face events, LPR (license plate recognition), AI search, alerts, and analytics.
 
 ## Highlights

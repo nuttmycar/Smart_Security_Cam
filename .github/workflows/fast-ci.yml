@@ -1,0 +1,48 @@
+name: Fast CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - '**'
+    branches-ignore:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-smoke:
+    name: Build and Smoke (PR/Non-Main)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Install backend dependencies
+        run: npm --prefix backend ci
+
+      - name: Install frontend dependencies
+        run: npm --prefix frontend ci
+
+      - name: Syntax check backend JavaScript
+        shell: bash
+        run: |
+          set -euo pipefail
+          find backend/src backend/indexDetections.js backend/migrate.js backend/test-ocr.js -name '*.js' -type f 2>/dev/null | while read -r file; do
+            node --check "$file"
+          done
+
+      - name: Build frontend
+        run: npm --prefix frontend run build
